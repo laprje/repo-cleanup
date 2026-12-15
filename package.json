@@ -1,0 +1,16 @@
+{
+  "name": "repo-cleanup",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bulk archive and delete old GitHub repos through the gh CLI",
+  "license": "MIT",
+  "repository": "github:laprje/repo-cleanup",
+  "type": "module",
+  "bin": { "repo-cleanup": "server.mjs" },
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.mjs",
+    "demo": "node server.mjs --demo",
+    "test": "node --test test/server.test.mjs"
+  }
+}

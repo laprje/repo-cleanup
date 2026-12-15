@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="cleanup-token" content="__TOKEN__">
+  <title>Repo Cleanup</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/familjen-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <p class="sr" id="live" role="status"></p>
+  <svg hidden>
+    <symbol id="i-archive" viewBox="0 0 16 16"><path d="M2.5 3.5h11v3h-11zM3.5 6.5v6h9v-6M6.5 9h3"/></symbol>
+    <symbol id="i-unarchive" viewBox="0 0 16 16"><path d="M3 9v4h10V9M8 10.5V3M5 5.8 8 3l3 2.8"/></symbol>
+    <symbol id="i-delete" viewBox="0 0 16 16"><path d="M3 4.5h10M6.5 4.5v-2h3v2M4.2 4.5l.6 9h6.4l.6-9M6.8 7v4M9.2 7v4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 16 16"><path d="m3.5 8.5 3 3 6-7"/></symbol>
+    <symbol id="i-fail" viewBox="0 0 16 16"><path d="M8 3.5v5.5M8 12v.5"/></symbol>
+    <symbol id="i-sort" viewBox="0 0 16 16"><path d="M8 3v10M4.5 9.5 8 13l3.5-3.5"/></symbol>
+  </svg>
+
+  <aside class="rail" id="rail">
+    <h1>Repo Cleanup</h1>
+    <p id="demo" hidden>Demo. These repos are invented.</p>
+    <label class="owner" id="owner-field" hidden>
+      <span>Account</span>
+      <select id="owner"></select>
+    </label>
+    <nav id="views" aria-label="Views"></nav>
+    <div class="rail-foot">
+      <button id="help-open" type="button" aria-expanded="false" aria-controls="help">How it works</button>
+      <button id="last" type="button" hidden>Last results</button>
+      <button id="refresh" type="button">Refresh list</button>
+    </div>
+  </aside>
+
+  <main id="list">
+    <div class="tools" role="search">
+      <input id="search" type="search" placeholder="Search name, description or language" aria-label="Search repos" autocomplete="off" spellcheck="false">
+      <label class="field"><span>No changes for</span>
+        <select id="quiet">
+          <option value="0">Any time</option>
+          <option value="1">1 year or more</option>
+          <option value="2">2 years or more</option>
+          <option value="3">3 years or more</option>
+          <option value="5">5 years or more</option>
+        </select>
+      </label>
+    </div>
+    <p class="about" id="about"></p>
+    <div class="strip" id="strip">
+      <p id="shown" role="status"></p>
+      <div class="mark-all" id="mark-all">
+        <button type="button" data-all="archive"><i class="dot archive"></i><span>Mark all to archive</span></button>
+        <button type="button" data-all="delete"><i class="dot delete"></i><span>Mark all to delete</span></button>
+      </div>
+      <p class="keys"><kbd>↑</kbd><kbd>↓</kbd> move <kbd>A</kbd> archive <kbd>D</kbd> delete <kbd>K</kbd> keep <kbd>U</kbd> undo</p>
+    </div>
+    <div class="scroll" id="scroll">
+      <table>
+        <thead>
+          <tr id="head"></tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div class="message" id="message" hidden></div>
+    </div>
+    <footer class="piles" id="piles"></footer>
+  </main>
+
+  <main id="review" hidden></main>
+
+  <main id="help" hidden>
+    <header class="review-head"><h2 tabindex="-1">How it works</h2></header>
+    <div class="sheet prose">
+      <ol class="steps">
+        <li>Pick a group on the left, or search. <b>Unchanged forks</b> is a good place to start.</li>
+        <li>Mark each repo you are done with: the box sticker archives it, the bin sticker deletes it. Leave the rest alone.</li>
+        <li>Press <b>Review</b>, check the list, and confirm. Nothing changes before that.</li>
+      </ol>
+
+      <h3>What the words mean</h3>
+      <dl>
+        <dt>Repo</dt><dd>One project on GitHub, with its files and their history. Short for repository.</dd>
+        <dt>Archive</dt><dd>Keeps the repo but makes it read-only. Anyone who could see it still can. You can undo this with a green sticker.</dd>
+        <dt>Delete</dt><dd>Removes the repo, its issues and its wiki from GitHub. Files already on your computer stay there.</dd>
+        <dt>Fork</dt><dd>Your own copy of someone else’s repo. Deleting it does not touch theirs.</dd>
+        <dt>Unchanged fork</dt><dd>A copy you made and never added anything to.</dd>
+        <dt>Star</dt><dd>A bookmark. Stars on your repo mean somebody wanted to find it again.</dd>
+        <dt>Main branch</dt><dd>The main version of a repo’s files. Its age is shown when only side versions, or a bot, have changed since.</dd>
+        <dt>No changes for</dt><dd>How long since anything was added to the repo, or since you made it if that is later.</dd>
+      </dl>
+
+      <h3>Keyboard</h3>
+      <p>Arrow keys move. <kbd>A</kbd> archives, <kbd>D</kbd> deletes, <kbd>K</kbd> keeps, <kbd>U</kbd> undoes, <kbd>R</kbd> opens the review, <kbd>/</kbd> searches and <kbd>Esc</kbd> goes back. Hold Shift and click a second sticker to mark everything in between.</p>
+
+      <h3>Fix common problems</h3>
+      <details><summary>I deleted the wrong repo</summary><p>Act soon. On github.com, open Settings, then Repositories, then Deleted repositories. GitHub can restore many repos for 90 days, but often not forks.</p></details>
+      <details><summary>A repo is missing from the list</summary><p>Check the account menu at the top left, because repos in an organization are listed under its name. Then press Refresh list. Repos that other people own are never listed.</p></details>
+      <details><summary>The stickers on a repo do nothing</summary><p>Repos marked View only belong to an organization where you are not an admin. Ask an admin to change them.</p></details>
+      <details><summary>It says a private repo cannot be deleted here</summary><p>Other people have forks of it, and deleting yours would delete theirs. Archive it instead, or delete it on github.com.</p></details>
+      <details><summary>I want to take the delete permission away again</summary><p>After a deletion, press Last results and scroll to the end. Or run this in a terminal and approve it on GitHub.</p><div class="command"><code>gh auth refresh -h github.com -r delete_repo</code><button class="small" type="button" data-copy="gh auth refresh -h github.com -r delete_repo">Copy</button></div></details>
+      <details><summary>I want to disconnect my GitHub account</summary><p>Repo Cleanup uses the login that GitHub CLI keeps on this computer. Run this in a terminal to log it out.</p><div class="command"><code>gh auth logout -h github.com</code><button class="small" type="button" data-copy="gh auth logout -h github.com">Copy</button></div></details>
+      <details><summary>How do I quit?</summary><p>Close this tab, then close the terminal window that Repo Cleanup opened from.</p></details>
+      <p class="further"><a href="https://github.com/laprje/repo-cleanup/blob/main/docs/troubleshooting.md" target="_blank" rel="noreferrer">More fixes in the troubleshooting guide</a></p>
+    </div>
+    <div class="confirm"><button class="primary" id="help-close" type="button">Back</button></div>
+  </main>
+</body>
+</html>
