@@ -25,7 +25,7 @@ If the terminal was already open when you installed the tools, close it and open
 Copy this line, paste it into the terminal, and press Return:
 
 ```sh
-npx --yes https://github.com/laprje/repo-cleanup/archive/refs/heads/main.tar.gz --demo
+npx --yes https://github.com/laprje/repo-cleanup/archive/refs/heads/master.tar.gz --demo
 ```
 
 Repo Cleanup opens in your browser with invented repos. Mark some, review them and delete them. Nothing real changes.
@@ -37,7 +37,7 @@ To stop the demo, click the terminal window and press Control and C together.
 Paste the same line without `--demo`:
 
 ```sh
-npx --yes https://github.com/laprje/repo-cleanup/archive/refs/heads/main.tar.gz
+npx --yes https://github.com/laprje/repo-cleanup/archive/refs/heads/master.tar.gz
 ```
 
 Keep the terminal window open while you use Repo Cleanup.
